@@ -12,7 +12,7 @@ const cursos = [
 const maxHoras = Math.max(...cursos.map((c) => c.horas));
 const totalHoras = cursos.reduce((soma, c) => soma + c.horas, 0);
 
-// Graduação: 4 anos, de 2024 ao início de 2028
+// Graduação: iniciada em 2021, trancada por 2 anos e retomada em 2024; a barra mostra de 2024 ao início de 2028
 const INICIO = new Date(2024, 1, 1);
 const FIM = new Date(2028, 1, 1);
 const ANOS = [2024, 2025, 2026, 2027, 2028];
@@ -64,7 +64,7 @@ export function Formacao() {
           <div
             className="medidor"
             role="img"
-            aria-label={`Graduação de 2024 a 2028: cerca de ${Math.round(progresso * 100)}% concluída, conclusão prevista no início de 2028`}
+            aria-label={`Graduação iniciada em 2021 e retomada em 2024, até 2028: cerca de ${Math.round(progresso * 100)}% concluída, conclusão prevista no início de 2028`}
             style={vars({ "--progresso": progresso })}
           >
             <span className="medidor_trilho" aria-hidden="true"></span>
@@ -78,7 +78,7 @@ export function Formacao() {
               ))}
             </ol>
           </div>
-          <span className="leitura_nota">Conclusão prevista no início de 2028</span>
+          <span className="leitura_nota">Iniciado em 2021 e retomado em 2024 · conclusão prevista no início de 2028</span>
         </div>
 
         <div className="anotacao leitura leitura--idioma">
