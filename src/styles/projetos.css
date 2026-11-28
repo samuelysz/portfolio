@@ -1,0 +1,408 @@
+/* ==========================================================
+   Projetos: o Metrôpick em destaque. À esquerda o texto, à
+   direita três aparelhos apoiados numa linha de sinal que vira
+   metrônomo (uma onda corre e cada pico "bate" com um anel).
+   ========================================================== */
+.vitrine_destaque {
+  display: grid;
+  grid-template-columns: 4fr 7fr;
+  gap: 72px;
+  margin-top: 88px;
+  align-items: start;
+}
+
+/* ---------- Texto ---------- */
+.vitrine_nome {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.vitrine_icone {
+  width: 64px;
+  height: 64px;
+  flex: none;
+  border-radius: 15px;
+  /* o ícone é escuro: um filete o separa do fundo no modo tela */
+  box-shadow: 0 0 0 1px var(--filete);
+}
+
+.vitrine_titulo {
+  font-size: clamp(2.25rem, 3.4vw, 3rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1;
+}
+
+.vitrine_papel {
+  margin-top: 18px;
+  font-size: 1.0625rem;
+  color: var(--anotacao);
+}
+
+.vitrine_papel span {
+  white-space: nowrap;
+}
+
+.vitrine_texto {
+  margin-top: 20px;
+  max-width: 40ch;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--texto-corrido);
+}
+
+.vitrine_texto strong {
+  color: var(--tinta);
+  font-weight: 600;
+}
+
+.vitrine_decisoes {
+  margin-top: 36px;
+}
+
+.vitrine_decisoes li {
+  padding: 16px 0;
+  border-top: 1px solid var(--filete);
+}
+
+.vitrine_decisoes li:last-child {
+  border-bottom: 1px solid var(--filete);
+}
+
+.vitrine_decisoes strong {
+  display: block;
+  font-weight: 600;
+}
+
+.vitrine_decisoes p {
+  margin-top: 4px;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--texto-corrido);
+}
+
+.vitrine .etiquetas {
+  margin-top: 28px;
+}
+
+.vitrine_links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 28px;
+  margin-top: 18px;
+}
+
+.vitrine_link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+  color: var(--sinal);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.vitrine_link:hover {
+  color: var(--sinal-forte);
+}
+
+.vitrine_link:focus-visible {
+  outline: 2px solid var(--sinal);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.vitrine_em-breve {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--anotacao);
+}
+
+.vitrine_direitos {
+  margin-top: 12px;
+  font-size: 0.8125rem;
+  color: var(--anotacao);
+}
+
+/* ---------- Palco: três aparelhos sobre a linha de sinal ---------- */
+.vitrine_palco {
+  position: relative;
+  container-type: inline-size;
+}
+
+.vitrine_aparelhos,
+.vitrine_notas {
+  display: grid;
+  grid-template-columns: 1fr 1.18fr 1fr;
+  gap: 6cqw;
+  padding: 0 4cqw;
+  align-items: end;
+}
+
+/* Celular realista: corpo preto com aro de metal, barra de status com
+   hora, sinal, Wi-Fi e bateria, e a ilha preta no topo. As medidas
+   internas usam cqw (largura do próprio aparelho), então escalam juntas. */
+.vitrine_celular {
+  container-type: inline-size;
+  position: relative;
+  padding: 3.2%;
+  border-radius: 15% / 7.2%;
+  background: #0b0b0b;
+  box-shadow:
+    inset 0 0 0 1px #3a3a3a,
+    inset 0 0 0 2.5px #0b0b0b,
+    inset 0 0 0 3.5px #1f1f1f;
+}
+
+.vitrine_tela {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12cqw;
+  /* o fundo do próprio app em cada tema */
+  background: light-dark(#f2ebd8, #191512);
+}
+
+.vitrine_status {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 13cqw;
+  padding: 0 8cqw 0 11cqw;
+  color: light-dark(#141212, #f3ede0);
+  font: 600 4.6cqw/1 -apple-system, "SF Pro Text", system-ui, sans-serif;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+
+.vitrine_status-icones {
+  display: flex;
+  align-items: center;
+  gap: 1.6cqw;
+}
+
+.vitrine_status-icones svg {
+  width: auto;
+  height: 3.4cqw;
+  fill: currentColor;
+}
+
+.vitrine_status-icones .vitrine_bateria {
+  height: 3.8cqw;
+}
+
+.vitrine_ilha {
+  position: absolute;
+  top: 2.6cqw;
+  left: 50%;
+  translate: -50% 0;
+  width: 30cqw;
+  height: 8.6cqw;
+  border-radius: 99px;
+  background: #000;
+}
+
+.vitrine_tela img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1080 / 2115;
+  object-fit: cover;
+  object-position: top;
+}
+
+/* O app segue o modo do portfólio: prints claros no papel, escuros na tela.
+   Mesma regra do tema: segue o sistema, data-tema fixa a escolha, e abaixo
+   de 900px é sempre papel. */
+.vitrine_tela .vitrine_print-escuro {
+  display: none;
+}
+
+@media (min-width: 901px) and (prefers-color-scheme: dark) {
+  :root:not([data-tema="claro"]) .vitrine_tela .vitrine_print-escuro {
+    display: block;
+  }
+
+  :root:not([data-tema="claro"]) .vitrine_tela .vitrine_print-claro {
+    display: none;
+  }
+}
+
+@media (min-width: 901px) {
+  :root[data-tema="escuro"] .vitrine_tela .vitrine_print-escuro {
+    display: block;
+  }
+
+  :root[data-tema="escuro"] .vitrine_tela .vitrine_print-claro {
+    display: none;
+  }
+}
+
+/* ---------- Metrônomo ---------- */
+.vitrine_metronomo {
+  position: relative;
+  height: 40px;
+  margin-top: 44px;
+  /* segue até a borda da página, como as outras faixas de sinal */
+  margin-right: calc(var(--margem) * -1);
+}
+
+.vitrine_metronomo svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.vitrine_metronomo path {
+  fill: none;
+  stroke: var(--sinal);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.vitrine_leitura {
+  position: absolute;
+  right: var(--margem);
+  bottom: 100%;
+  margin-bottom: 10px;
+  font-size: 0.8125rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--anotacao);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.vitrine_impactos {
+  position: absolute;
+  inset: 0;
+}
+
+.vitrine_impactos span {
+  position: absolute;
+  top: 1px;
+  left: var(--x);
+  translate: -50% 0;
+  width: 10px;
+  height: 10px;
+  transform: translateY(var(--sobe, 0px));
+}
+
+/* no impacto, um anel se espalha a partir do topo do pico */
+.vitrine_impactos span::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border: 1.5px solid var(--sinal);
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.vitrine_impactos span.impacto::after {
+  animation: vitrine-anel 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes vitrine-anel {
+  0% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(3.6);
+  }
+}
+
+.vitrine_notas {
+  margin-top: 20px;
+  align-items: start;
+}
+
+.vitrine_nota {
+  text-align: center;
+}
+
+.vitrine_nota strong {
+  display: block;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.vitrine_nota span {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.875rem;
+  color: var(--anotacao);
+}
+
+/* ---------- Tablet e celular ---------- */
+@media (max-width: 1100px) {
+  .vitrine_destaque {
+    grid-template-columns: 1fr;
+    gap: 56px;
+  }
+
+  .vitrine_info {
+    max-width: 640px;
+  }
+
+  .vitrine_palco {
+    order: -1;
+  }
+
+  .vitrine_aparelhos,
+  .vitrine_notas {
+    padding: 0 9cqw;
+  }
+}
+
+@media (max-width: 900px) {
+  .vitrine_destaque {
+    margin-top: 48px;
+  }
+}
+
+@media (max-width: 600px) {
+  .vitrine_aparelhos,
+  .vitrine_notas {
+    gap: 3cqw;
+    padding: 0;
+  }
+
+  .vitrine_nota strong {
+    font-size: 0.875rem;
+  }
+
+  .vitrine_nota span {
+    display: none;
+  }
+
+  .vitrine_metronomo {
+    height: 32px;
+    margin-top: 40px;
+  }
+
+  .vitrine_leitura {
+    font-size: 0.6875rem;
+    letter-spacing: 0.16em;
+  }
+
+  .vitrine_icone {
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vitrine_impactos span::after {
+    animation: none !important;
+  }
+}

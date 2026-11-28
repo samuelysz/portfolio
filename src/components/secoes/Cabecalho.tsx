@@ -10,6 +10,7 @@ export function Cabecalho() {
       <nav aria-label="Principal">
         <ul className="header_menu">
           <li><a href="#experiencia">Experiência</a></li>
+          <li><a href="#projetos">Projetos</a></li>
           <li><a href="#formacao">Formação</a></li>
           <li><a href="#contato">Contato</a></li>
         </ul>
