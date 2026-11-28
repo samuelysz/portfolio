@@ -6,7 +6,7 @@ export function Experiencia() {
   return (
     <section className="secao experiencia" id="experiencia" aria-labelledby="titulo-experiencia">
       <div className="secao_cabeca">
-        <h2 className="secao_titulo" id="titulo-experiencia">Experiência</h2>
+        <h2 className="secao_titulo" id="titulo-experiencia">Trajetória</h2>
         <p className="secao_texto">
           Desenvolvo interfaces com <strong>HTML, CSS, JavaScript e TypeScript</strong>, unindo <strong>front-end</strong> e{" "}
           <strong>UX/UI Design</strong> em layouts responsivos e fáceis de usar. Na graduação em{" "}

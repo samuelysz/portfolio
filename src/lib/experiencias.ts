@@ -53,7 +53,7 @@ export const experiencias: Experiencia[] = [
   {
     ano: 2024,
     titulo: "Bikcraft",
-    papel: "Desenvolvedor",
+    papel: "Projeto de estudo",
     texto:
       "Projeto desenvolvido para colocar em prática o desenvolvimento web utilizando habilidades de front-end e UX e UI Design.",
     etiquetas: ["HTML", "CSS", "JavaScript", "UX/UI Design"],
@@ -61,7 +61,7 @@ export const experiencias: Experiencia[] = [
   {
     ano: 2022,
     titulo: "Change & Change",
-    papel: "Voluntário",
+    papel: "Projeto voluntário",
     texto:
       "Projeto desenvolvido durante meu curso de front-end na faculdade, utilizando habilidades de HTML, CSS e JavaScript.",
     etiquetas: ["HTML", "CSS", "JavaScript", "UX/UI Design"],

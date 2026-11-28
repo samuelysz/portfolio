@@ -65,7 +65,7 @@ export function Hero() {
           {/* Quadro final da passagem para a Experiência (repete dados da linha do tempo) */}
           <div className="onda_passagem" aria-hidden="true">
             <p className="passagem_cabeca">
-              <span className="passagem_rotulo">Trajetória · 4 experiências</span>
+              <span className="passagem_rotulo">Trajetória · 4 marcos</span>
               <span className="passagem_anos">2022 — 2026</span>
             </p>
             <ol className="passagem_marcos">

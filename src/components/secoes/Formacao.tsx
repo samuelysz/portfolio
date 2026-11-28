@@ -50,8 +50,8 @@ export function Formacao() {
       <div className="secao_cabeca">
         <h2 className="secao_titulo" id="titulo-formacao">Formação</h2>
         <p className="secao_texto">
-          No momento estou cursando o bacharelado 🎓 em <strong>Engenharia de Software</strong>. Além disso me mantenho sempre
-          atualizado com cursos intensivos online.
+          Estou cursando o bacharelado em <strong>Engenharia de Software</strong> 🎓 e completo a grade com{" "}
+          <strong>cursos intensivos</strong> para ir além da sala de aula.
         </p>
       </div>
 

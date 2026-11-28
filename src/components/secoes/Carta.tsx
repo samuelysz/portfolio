@@ -21,9 +21,17 @@ export function Carta({ exp }: { exp: Experiencia }) {
       setCortado(p.scrollHeight > p.clientHeight + 1);
     };
     medir();
+    // A Fira Sans chega depois do primeiro desenho e quebra o texto em mais
+    // linhas; o tamanho da caixa não muda (o CSS recorta), então o
+    // ResizeObserver não percebe. Mede de novo quando as fontes carregam.
+    let ativo = true;
+    document.fonts?.ready.then(() => ativo && medir());
     const observador = new ResizeObserver(medir);
     observador.observe(p);
-    return () => observador.disconnect();
+    return () => {
+      ativo = false;
+      observador.disconnect();
+    };
   }, [aberto]);
 
   return (
