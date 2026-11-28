@@ -29,7 +29,7 @@ export function Contato() {
             </li>
           ))}
         </ul>
-        <p className="contato_copy">Samuel Souza. Alguns direitos reservados.</p>
+        <p className="contato_copy">© 2026 Samuel Souza. Todos os direitos reservados.</p>
       </div>
     </footer>
   );
